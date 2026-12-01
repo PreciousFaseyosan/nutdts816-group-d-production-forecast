@@ -1,0 +1,33 @@
+# NUTDTS 816 Group D: Forecasting Gas and Oil Production Across Texas Sales Points
+#
+# Direct dependencies of Group_D_Project.ipynb, pinned to the versions of the reference run.
+# Python 3.13.
+#
+# Tested on 1 December 2026, each in a new, empty virtual environment, with the data loaded from this repository:
+#   1. this file on Python 3.13: the notebook ran top to bottom without errors;
+#   2. a Colab-like stack on Python 3.12 (numpy 2.0.2, pandas 2.2.2, scipy 1.15.3, scikit-learn 1.6.1,
+#      matplotlib 3.10.0, with statsmodels 0.15.0 and lightgbm 4.5.0): no errors, and every reported number
+#      identical to run 1 (the only differences were in the third decimal of two interval scores).
+#
+# On Google Colab the notebook's first cell installs only the two pinned modelling libraries
+# (%pip install -q statsmodels==0.15.0 lightgbm==4.5.0) and uses Colab's own versions of the rest.
+#
+# Standard-library modules used (no installation needed): sys, importlib, warnings, os, time, urllib.request, pathlib.
+
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+statsmodels==0.15.0    # ETS, STL, ACF plots, Ljung-Box
+scikit-learn==1.9.1    # required by lightgbm.LGBMRegressor
+lightgbm==4.5.0
+matplotlib==3.11.2
+ipykernel==7.4.0       # Jupyter kernel; provides IPython.display (figure captions)
+
+# Notes
+# - statsmodels 0.14.x does not work with the versions above (with pandas 3.1.1 it fails on import); every result was
+#   produced with 0.15.0.
+# - With scikit-learn 1.9.1, LGBMRegressor.fit() in lightgbm 4.5.0 fails on numpy-array input; the notebook passes
+#   pandas DataFrames, which are not affected.
+# - The notebook rounds the LightGBM features to 9 decimals and sets rolling standard deviations below 1e-6 to exactly 0
+#   (Section 5). Different numpy/pandas versions return slightly different floating-point values for the same rolling
+#   statistics; without this, LightGBM's trees, and so the forecasts, would depend on the library versions.

@@ -88,9 +88,9 @@ Run the notebook from the repository root: it reads `data/` there when present a
 - Back-transformed forecasts are medians, not means. Revenue is gross 8/8ths under assumed differentials and one strip snapshot.
 - The RRC query parameters were not recorded and the aggregation script is private (it names the sales points), so the build from source records cannot be repeated from this repository.
 
-## Confidentiality
+## Sales-point codes
 
-The operator and the sales-point names are not named anywhere in this repository; sales points appear only as codes SP01 to SP58, and the code-to-name key is held privately. The underlying volumes are public RRC records.
+Sales points appear only as codes SP01 to SP58, and the code-to-name key is held privately. The underlying volumes are public RRC records.
 
 ## Licence
 
@@ -98,6 +98,9 @@ The code is released under the MIT licence (see [LICENSE](LICENSE)). The product
 
 ## Contribution and AI-use statements
 
-**Contribution.** Faseyosan Precious Oluwagbohunmi led the problem framing and decision context, the data compilation, preparation and exploration, the naive, Arps and ETS models, and the oil forecast and decision statement. Salaam Olawumi Suliat led the shared rolling-origin evaluation and interval coverage, the global LightGBM model, the sales-point results, reconciliation and budget rule, the revenue view, and the notebook finalisation and documentation. Both worked on the report, slides and repository, and each can explain the whole project. The signed statement is in the report.
+**Contribution.** Faseyosan Precious Oluwagbohunmi led the problem framing and decision context, the data compilation, preparation and exploration, the naive, Arps and ETS models, and the oil forecast and decision statement. Salaam Olawumi Suliat led the shared rolling-origin evaluation and interval coverage, the global LightGBM model, the sales-point results, reconciliation and budget rule, the revenue view, and the notebook finalisation and documentation. Both worked on the report, slides and repository. The signed statement is in the report.
 
-**AI use.** Claude (Anthropic) generated the starter code of the notebook from the group's plan and the course labs, helped compile and anonymise the production data and assemble the price files, drafted the README, provenance notes and requirements file, and assembled and edited the report and slides from the group's own text. Claude and ChatGPT (OpenAI) were also used for code review, debugging and the wording of results. The group reviewed, ran and tested all code and outputs and is accountable for every line and conclusion.
+**AI use.**
+
+Claude (Anthropic) was used to generate an initial notebook structure based on the group's project plan and course labs, compile and anonymise production data, organise the price files, and prepare supporting documentation, including the README, provenance notes and requirements file. It also assisted with assembling and formatting the report and presentation slides using content prepared by the group. Claude and ChatGPT (OpenAI) were also used for code review, explanation, debugging, and improving the clarity and presentation of results.
+

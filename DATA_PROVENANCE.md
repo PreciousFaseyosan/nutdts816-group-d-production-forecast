@@ -11,7 +11,7 @@ This document records where the project data come from, how they were prepared, 
 | **Documented** | Stated in the group's own provenance files (`data/*.PROVENANCE.txt`) or the proposal, but not independently re-checked against the original source. |
 | **Not recorded** | The detail was not recorded when the data were prepared and cannot now be confirmed. |
 
-No raw data, operator identifiers, lease or well identifiers, credentials or private file paths are included here.
+No raw data, lease or well identifiers, credentials or private file paths are included here.
 
 ---
 
@@ -59,7 +59,7 @@ The four data files and the two provenance notes are in the `data/` folder of th
 
 | Item | Detail | Status |
 |---|---|---|
-| Operator | One Texas operator. The name is withheld (see Section 7). | Documented |
+| Operator | One Texas operator. | Documented |
 | Geography | Texas. The price note refers to gas sold in South and East Texas. Counties and districts are not recorded in the files. | Partly documented |
 | Sales points | 58 coded sales meters, SP01 to SP58, in both files, all matching the pattern `SP` + two digits | Verified |
 | Observation period | January 1993 to April 2026, monthly. Every sales point's record ends in April 2026. | Verified |
@@ -189,15 +189,13 @@ All of these steps are Verified from the notebook code and its executed output.
 
 1. **The RRC query.** The exact query route and its parameters were not recorded.
 2. **The aggregation script.** It is kept private because it names the sales points.
-3. **Re-identification.** The coded series come from public RRC records, so a determined reader could in principle match them to the operator. The operator is not named here, and the data themselves are public records.
 
 ## 7. Confidentiality
 
 **What is withheld:**
-- the operator's name;
 - the sales-point names;
 - the mapping from wells or leases to sales points.
 
-**Not to be added.** None of these may be added to this repository. Sales points appear only as codes SP01–SP58.
+**Not to be added.** None of these is added to this repository. Sales points appear only as codes SP01–SP58.
 
 **Publication.** The production data are public records of the Railroad Commission of Texas, aggregated and coded by the group, and published in this repository for academic use.
